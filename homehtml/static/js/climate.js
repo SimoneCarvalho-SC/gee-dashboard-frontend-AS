@@ -52,13 +52,28 @@ async function mostrarComparacao(instalacaoEmissoes, paisIso3 = 'BRA') {
 // Evento do botão "Comparar com emissões do país"
 document.addEventListener('DOMContentLoaded', () => {
   const btnComparar = document.getElementById('btn-comparar');
+  const selectInstalacao = document.getElementById('instalacaoSelect');
+
   if (btnComparar) {
     btnComparar.addEventListener('click', async () => {
-      const instalacaoSimulada = {
-        Emissoes_Total: 123456.78
-      };
+      const instalacaoSelecionada = selectInstalacao.value;
 
-      await mostrarComparacao(instalacaoSimulada);
+      try {
+        const response = await fetch('http://127.0.0.1:5000/listar_instalacoes');
+        if (!response.ok) {
+          throw new Error('Erro ao buscar a lista de instalações');
+        }
+        const lista = await response.json();
+        const instalacaoReal = lista.find(i => i.rowid == instalacaoSelecionada);
+        if (!instalacaoReal) {
+          throw new Error('Instalação não encontrada na lista');
+        }
+
+        await mostrarComparacao(instalacaoReal);
+      } catch (error) {
+        console.error('Erro ao comparar emissões:', error);
+      }
     });
   }
 });
+  

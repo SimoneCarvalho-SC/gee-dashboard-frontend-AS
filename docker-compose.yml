@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  meu_app_api:
+    build:
+      context: ../meu_app_api
+    container_name: gee_backend
+    ports:
+      - "5000:5000"
+    volumes:
+      - ../meu_app_api:/app
+    restart: always
+
+  meu_app_front:
+    build:
+      context: .
+    container_name: gee_frontend
+    ports:
+      - "8080:80"
+    volumes:
+      - ./homehtml:/usr/share/nginx/html:ro
+    depends_on:
+      - meu_app_api
+    restart: always

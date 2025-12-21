@@ -139,6 +139,7 @@ function mostrarFormularioDelecao() {
 
         fetch(`http://127.0.0.1:5000/deletar_instalacao/${id}`, {
             method: 'DELETE'
+
         })
         .then(res => res.json())
         .then(data => {
