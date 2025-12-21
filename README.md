@@ -29,7 +29,7 @@ Além das funcionalidades de CRUD integradas ao backend Flask, o frontend també
 
 Exemplo do botão em ação:
 
-![Comparação  de emissões com Climate TRACE](homehtml/botao_comparar.PNGbotão_comparar.png)
+![Comparação  de emissões com Climate TRACE](homehtml/botao_comparar.PNG)
 
 ## Esquemático Arquitetura e estratégia de comunicação implementada
 
