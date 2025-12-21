@@ -44,6 +44,49 @@ Certifique-se de que o backend esteja rodando em http://127.0.0.1:5000 para o fr
 
 Atenção: O frontend acessa a API externa `https://api.climatetrace.org/v6/...` diretamente pelo navegador. Portanto, é necessário estar com acesso à internet para que a comparação de emissões funcione corretamente.
 
+---
+
+### Execute através do Docker:
+
+## ▶️ Executar SOMENTE o frontend via Docker
+
+### 1) Na pasta do frontend (meu_app_front) Build da imagem
+docker build -t gee_frontend .
+
+### 2) Subir o container (expondo a porta 8080)
+docker run --name gee_frontend -p 8080:80 gee_frontend
+
+### 3) Acessar no navegador
+
+http://localhost:8080
+
+# Atenção: O frontend acessa a API externa `https://api.climatetrace.org/v6/...` diretamente pelo navegador. Portanto, é necessário estar com acesso à internet para que a comparação de emissões funcione corretamente.
+
+## ▶️ Executar o sistema COMPLETO (frontend + backend) via Docker Compose
+
+### Importante: conforme orientação da disciplina, o arquivo docker-compose.yml está localizado neste diretório (meu_app_front).
+
+### 1) Na pasta do frontend (meu_app_front) Subir os containers com Docker Compose
+docker compose up --build
+
+### 2) Acessar no navegador
+
+#### Frontend:
+
+http://localhost:8080
+
+#### Backend:
+
+http://localhost:5000
+
+#### Swagger (API):
+
+http://localhost:5000/apidocs
+
+# Atenção: O frontend acessa a API externa `https://api.climatetrace.org/v6/...` diretamente pelo navegador. Portanto, é necessário estar com acesso à internet para que a comparação de emissões funcione corretamente.
+
+---
+
 ## Estrutura
 ### home.html: página principal
 
@@ -71,46 +114,3 @@ Backend em Flask rodando localmente
 git clone <URL-do-repositório>
 cd meu_app_front
 
-### Execute através do Docker:
-
-## ▶️ Executar SOMENTE o frontend via Docker
-
-### 1) Na pasta do frontend (meu_app_front) Build da imagem
-docker build -t gee_frontend .
-
-### 2) Subir o container (expondo a porta 8080)
-docker run --name gee_frontend -p 8080:80 gee_frontend
-
-### 3) Acessar no navegador
-
-http://localhost:8080
-
-# Atenção: O frontend acessa a API externa `https://api.climatetrace.org/v6/...` diretamente pelo navegador. Portanto, é necessário estar com acesso à internet para que a comparação de emissões funcione corretamente.
-
-## ▶️ Executar o sistema COMPLETO (frontend + backend) via Docker Compose
-
-### Importante: conforme orientação da disciplina, o arquivo docker-compose.yml está localizado neste diretório (meu_app_front).
-
-### 1) Na pasta do frontend (meu_app_front) Subir os containers com Docker Compose
-docker compose up --build
-
-### 2) Acessar no navegador
-
-####Frontend:
-
-http://localhost:8080
-
-#### Backend:
-
-http://localhost:5000
-
-#### Swagger (API):
-
-http://localhost:5000/apidocs
-
-# Atenção: O frontend acessa a API externa `https://api.climatetrace.org/v6/...` diretamente pelo navegador. Portanto, é necessário estar com acesso à internet para que a comparação de emissões funcione corretamente.
-
-
-[def]: ar
-
-[def]: ar
