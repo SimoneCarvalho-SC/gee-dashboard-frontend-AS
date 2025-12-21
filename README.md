@@ -29,11 +29,11 @@ Além das funcionalidades de CRUD integradas ao backend Flask, o frontend també
 
 Exemplo do botão em ação:
 
-![Comparação  de emissões com Climate TRACE](botão_comparar.png)
+![Comparação  de emissões com Climate TRACE](homehtml/botao_comparar.PNGbotão_comparar.png)
 
 ## Esquemático Arquitetura e estratégia de comunicação implementada
 
-![Arquitetura do MVP GEE](arq_software.png)
+![Arquitetura do MVP GEE](homehtml/arq_software.PNG)
 
 ## 📦 Como Executar
 
@@ -90,19 +90,19 @@ http://localhost:5000/apidocs
 ## Estrutura
 ### home.html: página principal
 
-![Página inicial](image.png)
+![Página inicial](homehtml/image.png)
 
 ### style.css: estilos visuais
 
-![CSS](image-1.png)
+![CSS](homehtml/image-1.png)
 
 ### script.js: lógica de interação com a API interna
 
-![JS](image-2.png)
+![JS](homehtml/image-2.png)
 
 ### climate.js: lógica de interação com a API externa
 
-![JS](climate_js.PNG)
+![JS](homehtml/climate_js.PNG)
 
 ## Pre-Requisitos
 Navegador moderno (Chrome, Edge, Firefox)
